@@ -60,16 +60,21 @@ initialPreviewThumbTags ：[
 # 同步上传 
 
 在此模式下，uploadAsync属性设置为false。这将仅触发一次上传到服务器的上传，并将文件从客户端发送到服务器作为数组对象。即使在此模式下，您可以通过设置maxFileCount属性来控制一次允许上传的最大文件数。然而，在同步模式下，进展只会在一个整体上。预览中每个缩略图的进度未被精确验证和更新。但是，该插件为您提供了识别每个文件所面临的上传错误的方法。
+In this mode, the uploadAsync property is set to false. This will trigger just one batch upload call to the server and send files from client to server as an array object. Even in this mode, you can control the maximum number of files allowed at a time to be uploaded by setting the maxFileCount property. However, in synchronous mode, progress will be only at a overall level. Progress of each thumbnail in the preview is not exactly validated and updated. However, the plugin offers you a method of identifying upload errors faced for each file
 
 ## 接收数据（在服务器上）
 您设置的服务器方法uploadUrl从插件接收以下数据
+Your server method as set in uploadUrl receives the following data from the plugin
 
 **文件数据**：以与格式文件输入非常相似的格式将该数据发送到服务器。例如，在PHP中，您可以将该数据读取为$_FILES['input-name']，input-name您的输入的name属性在哪里。同样在异步模式之前，如果您没有为输入设置名称属性，则该名称将默认为file_data。除了设置属性之外，您必须将输入名称设置为本网页提示中提到的数组格式。如果您不将输入名称设置为数组格式，那么您只能收到服务器上的第一个文件。在PHP中，您将收到文件数据，它将是一组文件对象。multipletrue$_FILES['input-name']
+This data is sent to the server in a format very similar to the form file input. For example in PHP you can read this data as $_FILES['input-name'], where input-name is the name attribute of your input. Also as in asynchronous mode before, if you do not set a name attribute for your input, the name is defaulted to file_data. You must set your input name as an array format as mentioned in this web tip(http://webtips.krajee.com/read-html5-multiple-file-input-php/), in addition to setting multiple property to true. If you do not set your input name as an array format, you would receive only the first file on your server. In PHP you would receive the file data as $_FILES['input-name'], which will be an array of file objects.
 
 **额外的数据**：该插件可以向您的服务器方法发送附加数据。这可以通过uploadExtraData在键值对中设置为关联数组对象来完成。所以如果你有设置uploadExtraData={id:'kv-1'}，在PHP中你可以读取这些数据$_POST['id']。
+The plugin can send additional data to your server method. This can be done by setting uploadExtraData as an associative array object in key value pairs. So if you have setup uploadExtraData={id:'kv-1'}, in PHP you can read this data as $_POST['id']
 
 ## 发送数据（从服务器）
 在同步模式下，uploadUrl必须发送数据作为json编码对象。在这种情况下，您发送这5条信息。
+In synchronous mode as well, the uploadUrl must send data back as a json encoded object. In this case you send these 5 pieces of information.
 
 error：string，这将是整个批量上传的错误消息，并将帮助插件识别文件上传中的错误。
 
@@ -126,3 +131,59 @@ append：boolean，是否在INIT上设置了initialPreview，是否将内容附�
 要捕获并显示验证错误，您的JSON响应数据必须包含该error键，其值将是要显示的错误HTML标记。另外，您还必须发送errorkeys同步模式来识别面临错误的文件的密钥。这将如上所述设置。
 
 您还可以使用JSON响应发送附加的密钥或数据，以便使用诸如此类的事件对高级案例进行处理filebatchuploadsuccess
+
+error: string, which will be the error message for the entire batch upload and will help the plugin to identify error in the file upload.
+
+errorkeys: array, the keys (zero-based indexes for the file data received) for the files that have errored out. Based on this data, the plugin will automatically set the thumbnails and each individual preview file to error out.
+
+initialPreview: array, the list of image files or any HTML markup to point to your uploaded files. If this property is set, the plugin will automatically replace the files dynamically in the preview content after upload success. The configuration for this is similar to the initialPreview option setting. For example:
+
+initialPreview: [
+    '<img src='/images/desert.jpg' class='file-preview-image' alt='Desert' title='Desert'>',
+    '<img src='/images/jellyfish.jpg' class='file-preview-image' alt='Jelly Fish' title='Jelly Fish'>',
+],
+initialPreviewConfig: array, the configuration to identify properties for each file markup in initialPreview item (that is setup as part of initialPreview). If this property is set, the plugin will automatically replace the files dynamically in the preview content after upload success. The configuration for this is similar to the initialPreviewConfig option setting. For example:
+
+initialPreviewConfig: [
+    {
+        caption: 'desert.jpg', 
+        width: '120px', 
+        url: 'http://localhost/avatar/delete', // server delete action 
+        key: 100, 
+        extra: {id: 100}
+    },
+    {
+        caption: 'jellyfish.jpg', 
+        width: '120px', 
+        url: 'http://localhost/avatar/delete', // server delete action 
+        key: 101, 
+        extra: function() { 
+            return {id: $('#id').val()};
+        },
+    }
+]
+initialPreviewThumbTags: array, an array of objects corresponding to replacing tags within each initial preview thumbnail. The initial preview thumbnails set via initialPreview will read this configuration for replacing tags.
+
+// change thumbnail footer template
+// set initial preview template tags
+initialPreviewThumbTags:[
+    {
+        '{CUSTOM_TAG_NEW}': ' ',
+        '{CUSTOM_TAG_INIT}': '<span class=\'custom-css\'>CUSTOM MARKUP 1</span>'
+    },
+    {
+        '{CUSTOM_TAG_NEW}': ' ',
+        '{CUSTOM_TAG_INIT}': '<span class=\'custom-css\'>CUSTOM MARKUP 2</span>'
+    }
+];
+append: boolean, whether to append the content to the initialPreview if you already set an initialPreview on INIT. If not set this defaults to true. If set to false, the plugin will overwrite the initialPreview content.
+
+For example the response from server would be sent as {error: 'You have faced errors in 4 files.', errorkeys: [0, 3, 4, 5]}. Note: The plugin will automatically validate and display ajax exception errors.
+
+IMPORTANT
+
+You MUST send a valid JSON response from your server, else the upload process will fail. Even if you do not encounter any error, you must at least send an empty JSON object {} from your server.
+
+To trap and display a validation error, your JSON response data must include the error key, whose value will be the error HTML markup to display. In addition, you must typically also send the errorkeys for synchronous mode to identify the keys for files which faced errors. This is to be setup as mentioned above.
+
+You can also send in additional keys or data with your JSON response, for you to process them for advanced cases using events like filebatchuploadsuccess
