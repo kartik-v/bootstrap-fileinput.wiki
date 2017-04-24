@@ -60,3 +60,85 @@ Flash预览需要安装`Shockwave flash`并且客户端浏览器支持它。Flas
 11. 建立初始预览内容（例如保存的图像库）。您可以设置初始预览操作（预定义支持预先预览删除）。也可以设置其他自定义操作按钮初始化预览缩略图。 
 12. 确保插件仍然尺寸精简，并最佳地利用`HTML5`和`jquery`功能优化上述功能的性能。
 13. 一旦ajax上传完成，就自动从服务器上刷新预览内容。
+# 安装
+可以使用以下方法之一自动或手动安装该插件：
+
+## Bower包管理器
+通过bower包管理器进行安装，运行下面简单的指令：
+
+```$ bower install bootstrap-fileinput```
+## Composer包管理器
+通过Composer包管理器进行安装，运行指令：
+
+```$ php composer.phar require kartik-v/bootstrap-fileinput "dev-master"```
+
+或者添加：
+
+```"kartik-v/bootstrap-fileinput": "dev-master"```
+
+到你的`composer.json`文件中。
+
+##  手动安装
+您也可以手动将插件简单安装到你的项目中。只需要下载源码ZIP压缩文件或者TAR文件，并把文件（`css`和`js`文件夹）解压到你的工程中就可以。
+
+# 先决条件
+1. [Bootstrap 3.X](http://www.bootcss.com/)。但是，可以使用模板为任何CSS框架定制插件。
+2. 最新的JQuery
+3. 大多数支持`HTML5`文件输入和`FileReader API`的现代浏览器，包括`CSS3`和`JQuery`。
+4. 为了使文件预览工作，浏览器必须支持`HTML5 FileReaderAPI`，否则插件会自动降级到正常的文件输入。对于`Internet Explorer`，必须使用`IE 10`及更高版本。`IE9`及以下版本将作为普通文件输入，并且不支持多个文件选择和`HTML5 FileReader API`。
+5. 版本`4.0`支持`AJAX`上传。`AJAX`上传要求浏览器支持`HTML5 FormData`和`XHR2（XMLHttpRequest 2）`。大多数现代浏览器支持`FormData`和`XHR2`。该插件在不支持AJAX上传的浏览器中将自动降级到正常表单提交。
+
+# 浏览器支持
+该插件使用HTML5功能来实现各种功能。大多数现代浏览器支持这些功能。但是，要知道你的浏览器是否支持这些功能，你必须在下面运行这些检查。
+<table class="table table-bordered table-hover">
+        <tbody><tr class="active" style="background-color:#f5f5f5">
+            <th><font><font>功能</font></font></th>
+            <th><font><font>描述</font></font></th>
+            <th><font><font>支持</font></font></th>
+        </tr>
+        <tr>
+            <th><font><font class="">文件输入多个</font></font></th>
+            <td><font><font>允许用户使用本机HTML文件输入选择多个文件。</font></font></td>
+            <td>
+                <a href="http://caniuse.com/#search=multiple%20file" class="btn btn-success" target="_blank"><i class="glyphicon glyphicon-globe"></i><font><font class=""> 浏览器</font></font></a>
+            </td>
+        </tr>
+        <tr>
+            <th><font><font>HTML 5文件API</font></font></th>
+            <td><font><font>允许使用插件在预览窗格上阅读和预览文件</font></font></td>
+            <td>
+                <a href="http://caniuse.com/#search=fileapi" class="btn btn-success" target="_blank"><i class="glyphicon glyphicon-globe"></i><font><font> 浏览器</font></font></a>
+            </td>
+        </tr>
+        <tr>
+            <th><font><font>HTML 5 XHR2＆FormData</font></font></th>
+            <td><font><font>允许使用ajax上传功能来附加/删除文件并使用进度条进行跟踪。</font></font></td>
+            <td>
+                <a href="http://caniuse.com/#search=xhr2" class="btn btn-success" target="_blank"><i class="glyphicon glyphicon-globe"></i><font><font> 浏览器</font></font></a>
+            </td>
+        </tr>
+        <tr>
+            <th><font><font>HTML5拖放</font></font></th>
+            <td><font><font>能够将文件拖放到一个Dropzone（仅适用于使用HTML5 XHR2的ajax上传）。</font></font></td>
+            <td>
+                <a href="http://caniuse.com/#search=drag" class="btn btn-success" target="_blank"><i class="glyphicon glyphicon-globe"></i><font><font> 浏览器</font></font></a>
+            </td>
+        </tr>
+        <tr>
+            <th><font><font>HTML5画布</font></font></th>
+            <td><font><font>用于通过JavaScript管理图像文件。</font><font>如果您希望在上传之前调整图像文件的大小，则必需。</font></font></td>
+            <td>
+                <a href="http://caniuse.com/#search=canvas" class="btn btn-success" target="_blank"><i class="glyphicon glyphicon-globe"></i><font><font> 浏览器</font></font></a>
+            </td>
+        </tr>
+    </tbody></table>
+
+# 使用模式
+大多数情况下，该插件可以配置为以下两种不同的模式之一进行上传。重要信息：不要尝试组合下列模式来接收文件数据，因为您将收到不一致和/或错误的输出。
+
+1. 表单提交：在此模式下，您不设置uploadUrl属性。该插件将使用本地文件输入来存储文件，并且可以在正常的FORM提交后读取（您必须在FORM中包含输入）。这对于单个文件上传或多个文件上传的更简单的场景是有用的。配置非常简单，您可以从本机表单提交中读取POSTED的所有数据。但是，请注意，本地文件输入是只读的，不能被外部代码修改或更新。特别是对于多个文件输入选择，ONE无法将文件附加到已选择的文件列表。如果尝试在已选择的文件输入上选择文件，它将覆盖并清除以前的选择。同样，在此模式下，无法选择删除/删除上传之前添加的文件。
+
+2. Ajax提交：在此模式下，您必须将uploadUrl属性设置为VALID ajax处理服务器操作/ URL。如果uploadUrl设置了，那么该插件会自动为该场景假定ajax上传。该插件为表单提交中提供的ajax提交提供了高级功能。功能如拖放文件，在预览区域中添加/删除文件，获取上传的进度条只有在此模式下才可以。您的浏览器必须支持HTML5 FormData / XHR2才能正常工作，并且处理ajax调用的服务器代码必须返回有效的JSON响应。
+
+注意
+作为高级场景，插件允许您处理ajax上传，即使没有选择文件，但是uploadExtraData使用ajax响应发送有效。这些事件filebatchpreupload， filebatchuploadsuccess，filebatchuploadcomplete，或 filebatchuploaderror将在这种情况下触发。它不会为所选文件提供任何数据，但将允许发送额外的数据。
