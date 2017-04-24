@@ -134,11 +134,116 @@ Flash预览需要安装`Shockwave flash`并且客户端浏览器支持它。Flas
     </tbody></table>
 
 # 使用模式
-大多数情况下，该插件可以配置为以下两种不同的模式之一进行上传。重要信息：不要尝试组合下列模式来接收文件数据，因为您将收到不一致和/或错误的输出。
+大多数情况下，该插件可以配置为以下两种不同的模式之一进行上传。
 
-1. 表单提交：在此模式下，您不设置uploadUrl属性。该插件将使用本地文件输入来存储文件，并且可以在正常的FORM提交后读取（您必须在FORM中包含输入）。这对于单个文件上传或多个文件上传的更简单的场景是有用的。配置非常简单，您可以从本机表单提交中读取POSTED的所有数据。但是，请注意，本地文件输入是只读的，不能被外部代码修改或更新。特别是对于多个文件输入选择，ONE无法将文件附加到已选择的文件列表。如果尝试在已选择的文件输入上选择文件，它将覆盖并清除以前的选择。同样，在此模式下，无法选择删除/删除上传之前添加的文件。
+**重要信息**：不要尝试组合下列模式来接收文件数据，因为您将收到不一致和/或错误的输出。
+1. 表单提交：在此模式下，您不能设置`uploadUrl`属性。该插件将使用本地文件输入来存储文件，并且可以在正常的`from`提交后读取文件（您必须在`form`中包含类型为`file`的`input`标签）。这对于单个文件上传或简单的场景多个文件上传是有用的。配置非常简单，你可以从本机表单提交中读取`POSTED`的所有数据。但是，请注意，本地文件输入是只读的，不能被外部代码修改或更新。特别是对于多个文件输入选择，无法将单个文件增加到已选择的文件列表。如果尝试在已选择的文件输入按钮上再选择文件，它将覆盖并清除之前选择的文件。同样，在此模式下，无法选择移去/删除上传之前添加的文件。
+2. Ajax提交：在此模式下，你必须将`uploadUrl`属性设置为有效的`ajax`处理服务器`action/URL`。如果uploadUrl设置了，那么该插件会自动为该场景使用ajax上传。该插件提供了ajax提交的高级功能，这是表单提交提供不了的。如拖放文件，在预览区域中添加/删除文件，获取上传的进度条等功能只有在此模式下才可以实现。您的浏览器必须支持`HTML5 FormData/XHR2`才能正常工作，并且处理ajax调用的服务器代码必须返回有效的JSON响应。
 
-2. Ajax提交：在此模式下，您必须将uploadUrl属性设置为VALID ajax处理服务器操作/ URL。如果uploadUrl设置了，那么该插件会自动为该场景假定ajax上传。该插件为表单提交中提供的ajax提交提供了高级功能。功能如拖放文件，在预览区域中添加/删除文件，获取上传的进度条只有在此模式下才可以。您的浏览器必须支持HTML5 FormData / XHR2才能正常工作，并且处理ajax调用的服务器代码必须返回有效的JSON响应。
+**注意**
+作为高级场景，插件允许你处理ajax上传，即使没有选择文件，但是使用有效的`uploadExtraData`也会得到ajax响应。这些事件`filebatchpreupload`、`filebatchuploadsuccess`、`filebatchuploadcomplete`或 `filebatchuploaderror`将在这种情况下触发。即使没有任何的文件数据，它将允许发送额外的数据。
+## 模式比较
+<table class="table table-bordered table-hover">
+            <caption style="font-size:1.6em"><font><font class="">模式比较</font></font></caption>
+            <tbody><tr class="active">
+                <th class="kv-table-section"><font><font>功能/要求</font></font></th>
+                <th style="width:25%"><font><font>表格提交</font></font></th>
+                <th style="width:25%"><font><font>Ajax提交</font></font></th>
+            </tr>
+            <tr>
+                <td class="kv-table-section"><font><font>支持单个和多个文件上传</font></font></td>
+                <td>支持</td>
+                <td>支持</td>
+            </tr>
+            <tr>
+                <td class="kv-table-section"><font><font>使用HTML 5 FileAPI预览文件</font></font></td>
+                <td>支持</td>
+                <td>支持</td>
+            </tr>
+            <tr>
+                <td class="kv-table-section"><font><font>通过表单提交直接读取文件</font></font></td>
+                <td>支持</td>
+                <td>不支持</td>
+            </tr>
+            <tr>
+                <td class="kv-table-section"><font><font>每个预览缩略图的单个文件删除图标</font></font></td>
+                <td>支持 <sup><a href="#footnote" title="" data-toggle="tooltip" data-original-title=""><font><font>1</font></font></a></sup></td>
+                <td>支持<sup><a href="#footnote"><font><font>2</font></font></a></sup></td>
+            </tr>
+            <tr>
+                <td class="kv-table-section"><font><font>每个预览缩略图的个人文件上传图标</font></font></td>
+                <td>不支持</td>
+                <td>支持</td>
+            </tr>
+            <tr>
+                <td class="kv-table-section"><font><font>需要从服务器返回有效的JSON响应</font></font></td>
+                <td>不支持</td>
+                <td>支持</td>
+            </tr>
+            <tr>
+                <td class="kv-table-section"><font><font>需要浏览器支持HTML5 FormData / XHR2</font></font></td>
+                <td>不支持</td>
+                <td>支持</td>
+            </tr>
+            <tr>
+                <td class="kv-table-section"><font><font>服务器代码来处理ajax并发送JSON Response</font></font></td>
+                <td>不支持</td>
+                <td>支持</td>
+            </tr>
+            <tr>
+                <td class="kv-table-section"><font><font>使用放置区拖放文件</font></font></td>
+                <td>不支持</td>
+                <td>支持</td>
+            </tr>
+            <tr>
+                <td class="kv-table-section"><font><font>能够将文件附加到已选择的列表</font></font></td>
+                <td>不支持</td>
+                <td>支持</td>
+            </tr>
+            <tr>
+                <td class="kv-table-section"><font><font>能够将文件删除到已选择的列表</font></font></td>
+                <td>支持</i> <sup><a href="#footnote"><font><font>1</font></font></a></sup></td>
+                <td>支持</td>
+            </tr>
+            <tr>
+                <td class="kv-table-section"><font><font>上传进度栏</font></font></td>
+                <td>不支持</td>
+                <td>支持</td>
+            </tr>
+            <tr>
+                <td class="kv-table-section"><font><font>阅读其他表单数据</font></font></td>
+                <td><font><font>直接通过表单提交</font></font></td>
+                <td>
+                    <div id="footnote"><font><font>通过 </font></font><code>uploadExtraData</code></div>
+                </td>
+            </tr>
+        </tbody></table>
 
-注意
-作为高级场景，插件允许您处理ajax上传，即使没有选择文件，但是uploadExtraData使用ajax响应发送有效。这些事件filebatchpreupload， filebatchuploadsuccess，filebatchuploadcomplete，或 filebatchuploaderror将在这种情况下触发。它不会为所选文件提供任何数据，但将允许发送额外的数据。
+* 1 -通过`initialPreviewConfig`（仅适用于服务器上传的文件）。
+* 2 - 在运行环境中对服务器上传的文件（通过`initialPreviewConfig`）和客户端选择的文件。
+# 用法
+** 注意 **
+如果你将一个`css` `class='file'`属性赋予`input`标签，插件将自动把字段`[input type="file"]`转换为文件输入控件。但是，如果你想通过`javascript`单独初始化插件，那么请勿将`css` `class='file'`属性附加到'input'上（因为这将导致重复的初始化，并且JavaScript代码可能会被跳过不执行）。
+步骤1：在网页头部加入链接。
+
+```html
+<link href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap.min.css" rel="stylesheet">
+<link href="path/to/css/fileinput.min.css" media="all" rel="stylesheet" type="text/css" />
+<script src="//ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+<!-- 如果你想在上传之前修改图片大小需要加入canvas-to-blob.min.js  它必须在fileinput.min.js之前引入 -->
+<script src="path/to/js/plugins/canvas-to-blob.min.js" type="text/javascript"></script>
+<!-- 如果你想在最初的预览中排序/重新排列需要引入sortable.min.js  它必须在fileinput.min.js之前引入 -->
+<script src="path/to/js/plugins/sortable.min.js" type="text/javascript"></script>
+<!-- 如果你想在HTML文件预览中净化HTML内容则要引入purify.min.js is   它必须在fileinput.min.js之前引入 -->
+<script src="path/to/js/plugins/purify.min.js" type="text/javascript"></script>
+<!-- 主要的 fileinput 插件库 -->
+<script src="path/to/js/fileinput.min.js"></script>
+<!-- 如果你想在放大的模态页面中查看文件详细信息需要引入bootstrap.js -->
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/js/bootstrap.min.js" type="text/javascript"></script>
+<!-- 可选，如果你需要像font awesome 这样的主题，就像下面的代码一样引入它 -->
+<script src="path/to/js/fa.js"></script>
+<!-- 可选，如果你需要转换语言或翻译，就包含这个库 -->
+<script src="path/to/js/<lang>.js"></script>
+```
+
+你可能注意到了，除了`fileinput.min.css`和`fileinput.min.js`外，你必须要加载`jquery.min.js`和`bootstrap.min.css`。可选择加入`fa.js`主题文件来使用 `font awesome` 图标样式。可选择加入 `语言.js`，可以把插件翻译成你的语言。
