@@ -82,82 +82,31 @@ initialPreview: [
     '<img src='/images/jellyfish.jpg' class='file-preview-image' alt='Jelly Fish' title='Jelly Fish'>',
 ],
 ```
-**_initialPreviewConfig_**：数组类型，用于标识项目中每个文件标记initialPreview（即作为一部分进行设置initialPreview）的属性的配置。如果设置了此属性，插件会在上传成功后自动在预览内容中替换文件。这个配置类似于initialPreviewConfig选项设置。例如：
-
-initialPreviewConfig ：[ 
-    {
-        标题：'desert.jpg' ，  
-        width ：'120px' ，  
-        url ：'http：// localhost / avatar / delete' ，//服务器删除操作  
-        关键：100 ，  
-        extra ：{ id ：100 }  
-    }，
-    {
-        标题：'jellyfish.jpg' ，  
-        width ：'120px' ，  
-        url ：'http：// localhost / avatar / delete' ，//服务器删除操作  
-        关键：101 ，  
-        extra ：function （）{   
-            return { id ：$ （' # id ' ）。val （）}; 
-        }，
-    }
-]
-initialPreviewThumbTags：数组，对应于每个初始预览缩略图中替换标签的对象数组。通过设置的初始预览缩略图initialPreview将读取此配置以替换标签。
-
-//更改缩略图页脚模板
-//设置初始预览模板标签
-initialPreviewThumbTags ：[
-    {
-        '{} CUSTOM_TAG_NEW' ： '' ， 
-        '{CUSTOM_TAG_INIT}' ：'<span class = \'custom-css \'> CUSTOM MARKUP 1 </ span> 
-    }，
-    {
-        '{} CUSTOM_TAG_NEW' ： '' ， 
-        '{CUSTOM_TAG_INIT}' ：'<span class = \'custom-css \'> CUSTOM MARKUP 2 </ span>' 
-    }
-];
-append：boolean，是否在INIT上设置了initialPreview，是否将内容附加到initialPreview。如果未设置，则默认为true。如果设置false，插件将覆盖initialPreview内容。
-
-例如，来自服务器的响应将作为发送{error: 'You have faced errors in 4 files.', errorkeys: [0, 3, 4, 5]}。注意：插件将自动验证并显示ajax异常错误。
-
-**_重要_**
-
-您必须从服务器发送有效的JSON响应，否则上传过程将失败。即使您没有遇到任何错误，您至少必须{}从服务器发送一个空的JSON对象。
-
-要捕获并显示验证错误，您的JSON响应数据必须包含该error键，其值将是要显示的错误HTML标记。另外，您还必须发送errorkeys同步模式来识别面临错误的文件的密钥。这将如上所述设置。
-
-您还可以使用JSON响应发送附加的密钥或数据，以便使用诸如此类的事件对高级案例进行处理filebatchuploadsuccess
-
-initialPreview: array, the list of image files or any HTML markup to point to your uploaded files. If this property is set, the plugin will automatically replace the files dynamically in the preview content after upload success. The configuration for this is similar to the initialPreview option setting. For example:
-
-initialPreview: [
-    '<img src='/images/desert.jpg' class='file-preview-image' alt='Desert' title='Desert'>',
-    '<img src='/images/jellyfish.jpg' class='file-preview-image' alt='Jelly Fish' title='Jelly Fish'>',
-],
-initialPreviewConfig: array, the configuration to identify properties for each file markup in initialPreview item (that is setup as part of initialPreview). If this property is set, the plugin will automatically replace the files dynamically in the preview content after upload success. The configuration for this is similar to the initialPreviewConfig option setting. For example:
-
+**_initialPreviewConfig_**：数组类型，用于标识`initialPreview`条目中每个文件标记（即作为`initialPreview`的一部分进行设置）的属性的配置。如果设置了此属性，插件会在上传成功后自动在预览内容中替换文件。这个配置类似于`initialPreviewConfig`选项设置。例如：
+```JavaScript
 initialPreviewConfig: [
     {
         caption: 'desert.jpg', 
         width: '120px', 
-        url: 'http://localhost/avatar/delete', // server delete action 
+        url: 'http://localhost/avatar/delete', // 服务器删除行为
         key: 100, 
         extra: {id: 100}
     },
     {
         caption: 'jellyfish.jpg', 
         width: '120px', 
-        url: 'http://localhost/avatar/delete', // server delete action 
+        url: 'http://localhost/avatar/delete', // 服务器删除行为
         key: 101, 
         extra: function() { 
             return {id: $('#id').val()};
         },
     }
 ]
-initialPreviewThumbTags: array, an array of objects corresponding to replacing tags within each initial preview thumbnail. The initial preview thumbnails set via initialPreview will read this configuration for replacing tags.
-
-// change thumbnail footer template
-// set initial preview template tags
+```
+**_initialPreviewThumbTags_**：数组类型，对应于每个初始预览缩略图中替换标签的对象数组。通过设置`initialPreview`的初始预览缩略图将读取此配置以替换标签。
+```JavaScript
+//更改缩略图页脚模板
+//设置初始预览模板标签
 initialPreviewThumbTags:[
     {
         '{CUSTOM_TAG_NEW}': ' ',
@@ -168,14 +117,15 @@ initialPreviewThumbTags:[
         '{CUSTOM_TAG_INIT}': '<span class=\'custom-css\'>CUSTOM MARKUP 2</span>'
     }
 ];
-append: boolean, whether to append the content to the initialPreview if you already set an initialPreview on INIT. If not set this defaults to true. If set to false, the plugin will overwrite the initialPreview content.
+```
+**_append_**：布尔类型，如果你在初始化时设置了`initialPreview`，是否将新的内容附加到`initialPreview`中。如果未设置，则默认为`true`。如果设置为`false`，插件将覆盖`initialPreview`内容。
 
-For example the response from server would be sent as {error: 'You have faced errors in 4 files.', errorkeys: [0, 3, 4, 5]}. Note: The plugin will automatically validate and display ajax exception errors.
+例如，来自服务器的响应将发送`{error: 'You have faced errors in 4 files.', errorkeys: [0, 3, 4, 5]}`作为响应。注意：插件将自动验证并显示ajax异常错误。
 
-IMPORTANT
+**_重要_**
 
-You MUST send a valid JSON response from your server, else the upload process will fail. Even if you do not encounter any error, you must at least send an empty JSON object {} from your server.
+你必须从服务器发送有效的JSON响应，否则上传过程将失败。即使您没有遇到任何错误，您至少必须从服务器发送一个空的JSON对象。
 
-To trap and display a validation error, your JSON response data must include the error key, whose value will be the error HTML markup to display. In addition, you must typically also send the errorkeys for synchronous mode to identify the keys for files which faced errors. This is to be setup as mentioned above.
+要捕获并显示验证错误，你的JSON响应数据必须包含该error键，其值将是要显示的错误HTML标记。另外，您还必须发送errorkeys同步模式来识别面临错误的文件的密钥。这将如上所述设置。
 
-You can also send in additional keys or data with your JSON response, for you to process them for advanced cases using events like filebatchuploadsuccess
+你还可以使用JSON响应发送附加的密钥或数据，以便使用如filebatchuploadsuccess事件对高级案例进行处理
